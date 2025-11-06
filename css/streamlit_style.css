@@ -1,0 +1,71 @@
+
+
+/* Fundo e tipografia */
+[data-testid="stAppViewContainer"] {
+  background: linear-gradient(180deg, #f5f8ff 0%, #ffffff 100%);
+  color: #0b1b2b;
+  font-family: 'Inter', 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+/* Container principal */
+.block-container {
+  background: rgba(255,255,255,0.92);
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(11,27,43,0.06);
+}
+
+/* Títulos */
+h1, h2, h3 {
+  color: #0b1540;
+  font-weight: 700;
+}
+
+/* Texto e markdown */
+.stMarkdown, .stText {
+  line-height: 1.6;
+  color: #0f1724;
+}
+
+/* Botões */
+.stButton>button {
+  background-color: #2563eb;
+  border: none;
+  padding: 0.5rem 0.9rem;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(37,99,235,0.18);
+}
+.stButton>button:hover {
+  background-color: #1e40af;
+  transform: translateY(-1px);
+}
+
+/* Inputs e textareas */
+[data-testid="stTextInput"] input,
+[data-testid="stTextArea"] textarea {
+  border-radius: 8px;
+  border: 1px solid #e6eef8;
+  padding: 0.5rem;
+  background: #ffffff;
+  color: black;
+}
+
+/* Caixa de seleção e selects */
+[data-testid="stCheckbox"] label,
+[data-testid="stSelectbox"] div {
+  font-weight: 600;
+}
+
+/* Código e blocos preformatados */
+.stCodeBlock, pre, code {
+  background: #0b1b2b10;
+  border-radius: 8px;
+  padding: 0.6rem;
+}
+
+/* Remover o rodapé do Streamlit para visual mais limpo */
+footer {
+  visibility: hidden;
+  height: 0px;
+}
