@@ -9,55 +9,14 @@ import google.generativeai as genai
 import yaml
 import streamlit as st
 
-def load_api_key_from_yaml(path: str = 'key.yaml') -> str:
-    """Carrega a API key do arquivo YAML."""
-
-
-    try:
-        with open(path, 'r', encoding='utf-8') as f:
-            data = yaml.safe_load(f)
-
-        # arquivo contendo apenas a string da chave
-        if isinstance(data, str):
-            return data.strip()
-
-        # arquivo YAML como dicionário
-        if isinstance(data, dict):
-            for candidate in ('KEY', 'key', 'api_key', 'google_api_key', 'GOOGLE_API_KEY'):
-                if candidate in data and isinstance(data[candidate], str):
-                    return data[candidate].strip()
-            # se nenhum dos nomes padrão existir, tenta retornar o primeiro valor string encontrado
-            for v in data.values():
-                if isinstance(v, str) and v.strip():
-                    return v.strip()
-
-        raise ValueError(f"Formato inesperado no YAML: {type(data)}. Verifique 'key.yaml'.")
-
-    except FileNotFoundError:
-        raise FileNotFoundError(f"Arquivo '{path}' não encontrado.")
-    except yaml.YAMLError as e:
-        raise ValueError(f"Erro ao parsear YAML: {e}")
-
-
-# Carregar API key e configurar cliente
-try:
-    api_key = load_api_key_from_yaml('key.yaml')
-except Exception as e:
-    st.text(f"Erro ao carregar a API key: {e}")
-    api_key = None
-
-if not api_key:
-    raise SystemExit("API key não carregada. Verifique o arquivo 'key.yaml' e seu formato.")
-
-# Configurar a chave da API do Google Generative AI
-genai.configure(api_key=api_key)
+import yaml
+with open('key.yaml','r') as config_file:
+    config = yaml.safe_load(config_file)
 gemini = ChatGoogleGenerativeAI(
-    model = "gemini-2.5-flash",
-    google_api_key=api_key,
+    model = "gemini-2.0-flash",
+    google_api_key=config['KEY'],
     temperature=0.3
 )
-
-
 
 # função para pegar o texto do pdf(base de dados)
 def load_knowledge_base(file_path):
